@@ -6,7 +6,7 @@
                 "ときえのきAI部",
                 "jikantoki"
             ],
-            "description": "この放送システムの大元を書いた人。エノキ電気 / ENOKI ELECTRONICS。",
+            "description": "この放送システムの大元を書いた人。エノキ電気 / ENOKI ELECTRONICS",
             "image": "https://www.enoki.xyz/icons/icon-192.webp",
             "url": "https://enoki.xyz/",
             "social": []
@@ -14,15 +14,23 @@
         {
             "name": "After#Light",
             "aliases": [],
-            "description": "ねるるの日常の専属歌手 Asahi とゲストの Akari によるユニット。アルバム『スタートボタン』を公式サイトで無料公開中。",
+            "description": "ねるるの日常の専属歌手 Asahi とゲストの Akari によるユニット。アルバム『スタートボタン』を公式サイトで無料公開中",
             "image": "",
             "url": "https://after-light.architectural-n.net/",
             "social": []
         },
         {
+            "name": "Sugarbit",
+            "aliases": [],
+            "description": "未来を描く、宇宙を浮かぶAIデジタルアーティスト",
+            "image": "https://sugarbit.enoki.xyz/img/jacket-1000.jpg",
+            "url": "https://sugarbit.enoki.xyz/",
+            "social": []
+        },
+        {
             "name": "NAVY ORION",
             "aliases": [],
-            "description": "東京を拠点に活動する4人組ロックバンド。クラシック音楽を融合させた楽曲と、Vo./Gt./Key. Mikiの唯一無二の歌声が持ち味。当ラジオでは1stアルバム『Prelude』から「はなび」「Girl」をオンエア中。",
+            "description": "東京を拠点に活動する4人組ロックバンド。クラシック音楽を融合させた楽曲と、Vo./Gt./Key. Mikiの唯一無二の歌声が持ち味。当ラジオでは1stアルバム『Prelude』から「はなび」「Girl」をオンエア中",
             "image": "https://navyorion.com/images/navyorion-logo.png",
             "url": "https://navyorion.com/",
             "social": [

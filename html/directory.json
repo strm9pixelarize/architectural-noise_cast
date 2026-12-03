@@ -1,0 +1,314 @@
+{
+  "stations": [
+    {
+      "name": "ねるるの日常",
+      "description": "AIラジオの長編番組と自作曲のステーション。",
+      "baseUrl": "https://cast.architectural-n.net",
+      "shortcode": "nerurus_room_rest",
+      "tags": [
+        "AIラジオ",
+        "自作曲"
+      ]
+    },
+    {
+      "name": "ねるるラジオ",
+      "description": "AIラジオの長編番組と自作曲のステーション。",
+      "baseUrl": "https://radio.enoki.xyz",
+      "shortcode": "neruru-radio",
+      "tags": [
+        "AIラジオ",
+        "自作曲"
+      ]
+    },
+    {
+      "name": "PalMundo FM",
+      "description": "チリのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://palmundofm.cl",
+      "shortcode": "palmundofm",
+      "tags": [
+        "チリ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Slobodny Vysielac",
+      "description": "スロバキアのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://vysielanie.online",
+      "shortcode": "sv",
+      "tags": [
+        "スロバキア",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "PalMundo Reggaeton Old School",
+      "description": "チリのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://palmundofm.cl",
+      "shortcode": "palmundofm2",
+      "tags": [
+        "チリ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Connect",
+      "description": "オランダのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://stream.rtvconnect.nl",
+      "shortcode": "rtv_connect",
+      "tags": [
+        "オランダ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Bayradio",
+      "description": "バングラデシュのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.bayerp.com",
+      "shortcode": "bayradio",
+      "tags": [
+        "バングラデシュ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Balearic FM",
+      "description": "スペインのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.balearic-fm.com",
+      "shortcode": "balearic_fm",
+      "tags": [
+        "スペイン",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "2GHR Greater Hume Radio",
+      "description": "オーストラリアのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://stream.2ghr.org.au",
+      "shortcode": "2ghr",
+      "tags": [
+        "オーストラリア",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Radio Digital Malayali",
+      "description": "インドのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.digitalmalayali.in",
+      "shortcode": "stream",
+      "tags": [
+        "インド",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "SpriteLayer Video Game Radio",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://www.spritelayerradio.com",
+      "shortcode": "spritelayer_video_game_radio",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "RNO",
+      "description": "ロシアのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.rnor.ru",
+      "shortcode": "rno",
+      "tags": [
+        "ロシア",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "FreeDom On-Line Love",
+      "description": "ロシアのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://live.radio-fdonline.ru",
+      "shortcode": "love",
+      "tags": [
+        "ロシア",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Radio Widok",
+      "description": "ポーランドのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.radiowidok.pl",
+      "shortcode": "radio_widok",
+      "tags": [
+        "ポーランド",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "qUAntUm RaDio!",
+      "description": "イギリスのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.erb.pw",
+      "shortcode": "subspace",
+      "tags": [
+        "イギリス",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Mootxico",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://live.mootxi.co",
+      "shortcode": "mootxico",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "radio oontz.ru",
+      "description": "ロシアのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.oontz.ru",
+      "shortcode": "live",
+      "tags": [
+        "ロシア",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "farmtruck",
+      "description": "スペインのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radiofarmtruck.com",
+      "shortcode": "farmtruck",
+      "tags": [
+        "スペイン",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Eclectic001 Turtle Island Ojibwe Edition",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://animikii.club",
+      "shortcode": "eclectic001",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "KDUG",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://kdugradio.com",
+      "shortcode": "kdug",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "SerrebiRadio",
+      "description": "カナダのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.serrebiradio.com",
+      "shortcode": "serrebiradio",
+      "tags": [
+        "カナダ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Floofs Network",
+      "description": "New Zealandのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.floofsnetwork.xyz",
+      "shortcode": "floofs_network",
+      "tags": [
+        "New Zealand",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "RCC Lima Radio",
+      "description": "Peruのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.rcclima.org.pe",
+      "shortcode": "rcc_lima",
+      "tags": [
+        "Peru",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Rádio Mocambos",
+      "description": "ブラジルのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.taina.net.br",
+      "shortcode": "radiomocambos",
+      "tags": [
+        "ブラジル",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Freespirits Services",
+      "description": "ギリシャのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://aphrodite.freespirits.gr",
+      "shortcode": "freespirits_radio",
+      "tags": [
+        "ギリシャ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Muse",
+      "description": "Japanのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://hear.moe",
+      "shortcode": "muse",
+      "tags": [
+        "Japan",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "(test station Live-streams.nl)",
+      "description": "オランダのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://azuraserv3.live-streams.nl",
+      "shortcode": "synthetic_fm_italo_new_generation",
+      "tags": [
+        "オランダ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "SprayNoobs - Oldschool 90s - 00s",
+      "description": "オランダのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://stream.spraynoobs.nl",
+      "shortcode": "spraynoobs",
+      "tags": [
+        "オランダ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "StarDJ",
+      "description": "スペインのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://stardj.es",
+      "shortcode": "radio",
+      "tags": [
+        "スペイン",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Radio Earth - Always Good Vibes",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio-earth.live",
+      "shortcode": "earth_radio",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    },
+    {
+      "name": "Radio els Mussols",
+      "description": "アメリカのラジオ局（Powered by AzuraCast の一覧から実在確認済み）。",
+      "baseUrl": "https://radio.elsmussols.net",
+      "shortcode": "radio_els_mussols",
+      "tags": [
+        "アメリカ",
+        "世界のラジオ"
+      ]
+    }
+  ]
+}
