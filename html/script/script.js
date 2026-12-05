@@ -630,7 +630,7 @@
       shown++;
       var li = document.createElement("li"); li.className = "req-item";
       var img = document.createElement("img");
-      img.src = s.art || "default-album-art-v2.png"; img.alt = "";
+      img.src = s.art || "default-album-art-v2.webp"; img.alt = "";
       li.appendChild(img);
       var info = document.createElement("div"); info.className = "req-info";
       var tt = document.createElement("div"); tt.className = "req-title";

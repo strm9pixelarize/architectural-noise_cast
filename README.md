@@ -23,11 +23,10 @@
 - compose のマウント: `html:/usr/share/nginx/html`、`conf.d:/etc/nginx/conf.d:ro`、
   `/DATA/AppData/azuracast_program/output:/radio-output:ro` (放送内容 JSON 用)
 - 公開は Cloudflare Tunnel のパス振り分け (このパスだけ 3104 へ、他は AzuraCast)。
-  2026-12-06 に外部から実測して 3104 側に届いているもの:
-  `/`、index.html、links.json、artists.json、switch.json、directory.json、
-  style/style.css、script/script.js、cast-background-1920x1080.jpg、
-  favicon-cast-c-v4.png、default-album-art-v2.png、
-  data/program_(12|15|18|21)_latest.json
+  正規表現 (2026-12-06 に拡張子でまとめる形へ短縮):
+  `^/($|index\.html$|[^/]+\.(json|jpg|png|webp)$|(style|script)/.+|data/program_(12|15|18|21)_latest\.json$)`
+  ルート直下の json / 画像は拡張子で一括して拾うので、ファイルを足しても
+  正規表現の変更は基本不要
 - `html/favicon.ico` は Tunnel の振り分け対象外で、/favicon.ico へのアクセスは
   AzuraCast 側のアイコンが返る (ページは favicon-cast-c-v4.png を宣言しているので実害なし)
 
