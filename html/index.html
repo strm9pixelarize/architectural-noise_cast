@@ -11,14 +11,14 @@
   分割: index.html / style/style.css / script/script.js (この先の肥大化に備える)。
   デプロイには追加作業がある (Tunnel のパス正規表現へ script.js /
   style/style.css / script/script.js / data/program_<枠>_latest.json を追加、cast の nginx に
-  /data/ location と output の読取専用マウント追加)。詳細は deploy/README.md。
+  /data/ location と output の読取専用マウント追加)。詳細はリポジトリ直下の README.md。
   背景色は本家サイトと同色 #f7f4eb (2026-11-20 優が「色は完璧」と確認済み)。
 -->
 <link rel="icon" href="favicon-cast-c-v4.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style/style.css?v=20261127c">
+<link rel="stylesheet" href="style/style.css?v=20261127-3">
 </head>
 <body>
 <header>
@@ -205,6 +205,6 @@
 <audio id="radio-audio" preload="none"
   src="https://cast.architectural-n.net/listen/nerurus_room_rest/radio.mp3"></audio>
 
-<script src="script/script.js?v=20261127e"></script>
+<script src="script/script.js?v=20261127-5"></script>
 </body>
 </html>

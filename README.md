@@ -36,7 +36,8 @@
 - 番組表データ (script.js の SCHEDULE / PLANNED) は、ラジオ側リポジトリの
   `schedule/*.yaml` の実グリッドに合わせる。将来のテーマ番組は PLANNED 側に置き、
   放送が始まったら SCHEDULE へ移す
-- style.css / script.js は7日キャッシュ対象。更新が反映されないときは
-  Cloudflare で該当 URL をパージする
+- style.css / script.js は7日キャッシュ対象。更新時は index.html の参照側の
+  ?v= を「最終変更日 (JST) + その日の何件目か」= YYYYMMDD-N の形式で上げる
+  (本家サイトと同じ方式。例: 20261127-3)
 - 放送内容セクションは `/data/program_<枠>_latest.json` (生成側のサイドカー) を
   読む。JSON が無い枠ではセクションごと隠れる
