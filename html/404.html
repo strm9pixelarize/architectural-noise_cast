@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 Not Found | ねるるの日常 — cast.architectural-n.net</title>
+<link rel="icon" href="/favicon-cast-c-v4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background-color: #f7f4eb;
+        background-image:
+            linear-gradient(to right, rgba(43, 43, 38, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(43, 43, 38, 0.05) 1px, transparent 1px);
+        background-size: 32px 32px;
+        color: #2b2b26;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        padding: 2rem 1rem;
+        text-align: center;
+    }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.2em; color: #c47b1d; margin-bottom: 1rem; }
+    h1 { font-family: 'JetBrains Mono', monospace; font-size: clamp(4rem, 18vw, 8rem); font-weight: 700; line-height: 1; color: #2b2b26; }
+    h1 span { color: #fca73f; }
+    .msg { margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.8; color: #6b675a; max-width: 32rem; }
+    .home-btn {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        margin-top: 2rem; padding: 0.6rem 1.25rem;
+        border-radius: 0.5rem; background: rgba(255, 255, 255, 0.6);
+        border: 1px solid #e3ddcb;
+        color: #2b2b26; text-decoration: none;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600;
+        transition: color 0.2s, border-color 0.2s;
+    }
+    .home-btn:hover { color: #c47b1d; border-color: rgba(252, 167, 63, 0.6); }
+    footer { margin-top: 3rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #a39d8a; }
+    @keyframes rise {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .kicker  { animation: rise 0.6s ease-out both; }
+    h1       { animation: rise 0.6s ease-out 0.1s both; }
+    .msg     { animation: rise 0.6s ease-out 0.2s both; }
+    .home-btn { animation: rise 0.6s ease-out 0.3s both; }
+    footer   { animation: rise 0.6s ease-out 0.4s both; }
+    @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+    }
+</style>
+</head>
+<body>
+    <p class="kicker">CAST.ARCHITECTURAL-N.NET</p>
+    <h1>40<span>4</span></h1>
+    <p class="msg">そのページは見つかりませんでした。<br>アドレスが変わったか、削除された可能性があります。</p>
+    <a class="home-btn" href="/">← トップへ戻る</a>
+    <footer>ねるるの日常 — cast.architectural-n.net</footer>
+</body>
+</html>
