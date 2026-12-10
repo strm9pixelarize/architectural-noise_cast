@@ -93,15 +93,15 @@
       var tr = document.createElement("tr");
       var onair = isToday && state.current && state.current.hour === h;
       if (onair) tr.className = "onair";
-      var th = document.createElement("th"); th.className = "mono"; th.textContent = tr("sched.hour", { h: h });
-      var td = document.createElement("td"); td.textContent = tr(SCHEDULE[selectedPattern][h]);
+      var th = document.createElement("th"); th.className = "mono"; th.textContent = castTr("sched.hour", { h: h });
+      var td = document.createElement("td"); td.textContent = castTr(SCHEDULE[selectedPattern][h]);
       if (onair) {
         var tag = document.createElement("span"); tag.className = "onair-tag"; tag.textContent = "ON AIR";
         td.appendChild(tag);
       }
       var planned = PLANNED[selectedPattern][h];
       var note = document.createElement("span"); note.className = "planned";
-      note.textContent = planned ? tr("sched.planned", { name: tr(planned) }) : "";
+      note.textContent = planned ? castTr("sched.planned", { name: castTr(planned) }) : "";
       td.appendChild(note);
       tr.appendChild(th); tr.appendChild(td); tbody.appendChild(tr);
     });
@@ -121,17 +121,17 @@
     var state = programState(now);
     document.getElementById("countdown").textContent = fmtHMS((state.next.at - now) / 1000);
     document.getElementById("next-program").textContent =
-      tr("cd.next", { h: state.next.at.getHours(), title: tr(state.next.title) });
+      castTr("cd.next", { h: state.next.at.getHours(), title: castTr(state.next.title) });
     var spot = nextSpot(now);
     document.getElementById("next-spot").textContent =
-      tr("cd.nextSpot", {
+      castTr("cd.nextSpot", {
         time: spot.at.getHours() + ":" + String(spot.at.getMinutes()).padStart(2, "0"),
-        label: tr(spot.label),
+        label: castTr(spot.label),
         min: Math.max(1, Math.round((spot.at - now) / 60000))
       });
     document.getElementById("hero-program").innerHTML = state.current
-      ? tr("hero.now", { h: state.current.hour, title: tr(state.current.title) })
-      : tr("hero.next", { h: state.next.at.getHours(), title: tr(state.next.title) });
+      ? castTr("hero.now", { h: state.current.hour, title: castTr(state.current.title) })
+      : castTr("hero.next", { h: state.next.at.getHours(), title: castTr(state.next.title) });
     // 曲の進行を1秒ずつ進める (API取得の合間の補間)
     if (song.duration > 0 && song.elapsed < song.duration) {
       song.elapsed += 1; renderProgress();
@@ -228,7 +228,7 @@
       document.getElementById("now-playing").textContent = title;
       document.getElementById("now-artist").textContent = artist;
       document.getElementById("pb-title").textContent = "ON AIR // " + title;
-      document.getElementById("pb-artist").textContent = artist || tr("pb.brand");
+      document.getElementById("pb-artist").textContent = artist || castTr("pb.brand");
       document.getElementById("fs-title").textContent = title;
       document.getElementById("fs-artist").textContent = artist;
       renderArtistInfo(artist);
@@ -241,13 +241,13 @@
       song.elapsed = np.elapsed || 0; song.duration = np.duration || 0;
       renderProgress();
       var next = d.playing_next && d.playing_next.song
-        ? tr("np.next", { song: (d.playing_next.song.artist ? d.playing_next.song.artist + " — " : "") + d.playing_next.song.title })
+        ? castTr("np.next", { song: (d.playing_next.song.artist ? d.playing_next.song.artist + " — " : "") + d.playing_next.song.title })
         : "";
       document.getElementById("now-next").textContent = next;
       document.getElementById("fs-next").textContent = next;
       var n = d.listeners ? d.listeners.current : 0;
-      document.getElementById("now-listeners").textContent = tr("np.listeners", { n: n });
-      document.getElementById("fs-listeners").textContent = tr("np.listeners", { n: n });
+      document.getElementById("now-listeners").textContent = castTr("np.listeners", { n: n });
+      document.getElementById("fs-listeners").textContent = castTr("np.listeners", { n: n });
       // 歌詞 (API の song.lyrics。無い曲ではブロックごと隠す)
       var lyrics = (s.lyrics || "").trim();
       var npBox = document.getElementById("np-lyrics");
@@ -276,7 +276,7 @@
         li.appendChild(name); li.appendChild(t); hist.appendChild(li);
       });
     }).catch(function () {
-      document.getElementById("now-playing").textContent = tr("np.error");
+      document.getElementById("now-playing").textContent = castTr("np.error");
     });
   }
 
@@ -310,10 +310,10 @@
         var pickup = d.blog_pickup || {};
         if (!topics.length && !pickup.title) throw new Error("empty");
         document.getElementById("content-heading").textContent =
-          upcoming ? tr("content.headingNext") : tr("content.headingNow");
-        var prog = (d.program || "") + tr("content.slotOpen", { h: hour });
+          upcoming ? castTr("content.headingNext") : castTr("content.headingNow");
+        var prog = (d.program || "") + castTr("content.slotOpen", { h: hour });
         if (d.duration_sec) prog += " / " + fmt(d.duration_sec);
-        document.getElementById("content-program").textContent = prog + tr("content.slotClose");
+        document.getElementById("content-program").textContent = prog + castTr("content.slotClose");
         var ul = document.getElementById("content-topics");
         ul.innerHTML = "";
         topics.forEach(function (t) {
@@ -328,7 +328,7 @@
         var akiba = Array.isArray(d.akiba_pickup) ? d.akiba_pickup : [];
         akiba.forEach(function (a2) {
           var p = document.createElement("p"); p.className = "pickup";
-          p.appendChild(document.createTextNode(tr("content.akiba")));
+          p.appendChild(document.createTextNode(castTr("content.akiba")));
           if (a2.url) {
             var link = document.createElement("a");
             link.href = a2.url; link.textContent = a2.title || a2.url;
@@ -347,7 +347,7 @@
         var pk = document.getElementById("content-pickup");
         pk.innerHTML = "";
         if (pickup.title) {
-          pk.appendChild(document.createTextNode(tr("content.blogPickup")));
+          pk.appendChild(document.createTextNode(castTr("content.blogPickup")));
           if (pickup.url) {
             var a = document.createElement("a");
             a.href = pickup.url;
@@ -357,7 +357,7 @@
             pk.appendChild(document.createTextNode(pickup.title));
           }
           if (pickup.date) {
-            pk.appendChild(document.createTextNode(tr("content.dateParen", { date: pickup.date })));
+            pk.appendChild(document.createTextNode(castTr("content.dateParen", { date: pickup.date })));
           }
         }
         pk.style.display = pickup.title ? "" : "none";
@@ -369,7 +369,7 @@
         fk.innerHTML = "";
         if (fp.title) {
           fk.appendChild(document.createTextNode(
-            tr("content.friendPickup", { name: fp.blog_name || "エレクトロライフ" })));
+            castTr("content.friendPickup", { name: fp.blog_name || "エレクトロライフ" })));
           if (fp.url) {
             var fa = document.createElement("a");
             fa.href = fp.url; fa.textContent = fp.title;
@@ -378,7 +378,7 @@
             fk.appendChild(document.createTextNode(fp.title));
           }
           if (fp.date) {
-            fk.appendChild(document.createTextNode(tr("content.dateParen", { date: fp.date })));
+            fk.appendChild(document.createTextNode(castTr("content.dateParen", { date: fp.date })));
           }
         }
         fk.style.display = fp.title ? "" : "none";
@@ -386,7 +386,7 @@
         fx.textContent = fp.excerpt || "";
         fx.style.display = fp.excerpt ? "" : "none";
         document.getElementById("content-meta").textContent =
-          tr("content.generated", { time: gen.getHours() + ":" + String(gen.getMinutes()).padStart(2, "0") });
+          castTr("content.generated", { time: gen.getHours() + ":" + String(gen.getMinutes()).padStart(2, "0") });
         section.hidden = false;
       })
       .catch(function () { section.hidden = true; });
@@ -540,7 +540,7 @@
       var a1 = document.createElement("a");
       a1.className = "artist-link"; a1.href = e.url;
       a1.target = "_blank"; a1.rel = "noopener";
-      a1.textContent = tr("artist.official");
+      a1.textContent = castTr("artist.official");
       links.appendChild(a1);
     }
     var socials = Array.isArray(e.social) ? e.social.slice() : [];
@@ -550,7 +550,7 @@
       var a2 = document.createElement("a");
       a2.className = "artist-link"; a2.href = s.url;
       a2.target = "_blank"; a2.rel = "noopener";
-      a2.textContent = s.label || tr("artist.link");
+      a2.textContent = s.label || castTr("artist.link");
       links.appendChild(a2);
     });
     if (links.children.length) body.appendChild(links);
@@ -590,7 +590,7 @@
   function stopPreview() {
     preview.pause();
     if (previewBtn) {
-      previewBtn.textContent = tr("req.preview");
+      previewBtn.textContent = castTr("req.preview");
       previewBtn.classList.remove("on");
     }
     previewId = null;
@@ -598,7 +598,7 @@
   }
   preview.addEventListener("ended", stopPreview);
   preview.addEventListener("error", function () {
-    if (previewId) reqStatus(tr("req.previewError"), "err");
+    if (previewId) reqStatus(castTr("req.previewError"), "err");
     stopPreview();
   });
   function togglePreview(item, btn) {
@@ -609,7 +609,7 @@
       + item.request_id;
     previewId = item.request_id;
     previewBtn = btn;
-    btn.textContent = tr("req.stop");
+    btn.textContent = castTr("req.stop");
     btn.classList.add("on");
     var p = preview.play();
     if (p && p.catch) p.catch(function () { /* 失敗表示は error 側で処理 */ });
@@ -647,29 +647,29 @@
       var pv = document.createElement("button");
       pv.className = "req-pv-btn"; pv.type = "button";
       if (previewId === item.request_id) {
-        pv.textContent = tr("req.stop"); pv.classList.add("on"); previewBtn = pv;
+        pv.textContent = castTr("req.stop"); pv.classList.add("on"); previewBtn = pv;
       } else {
-        pv.textContent = tr("req.preview");
+        pv.textContent = castTr("req.preview");
       }
       pv.addEventListener("click", function () { togglePreview(item, pv); });
       li.appendChild(pv);
       var btn = document.createElement("button");
       btn.className = "req-btn"; btn.type = "button";
       if (reqDone[item.request_id]) {
-        btn.textContent = tr("req.done"); btn.disabled = true; btn.classList.add("done");
+        btn.textContent = castTr("req.done"); btn.disabled = true; btn.classList.add("done");
       } else {
-        btn.textContent = tr("req.request");
+        btn.textContent = castTr("req.request");
       }
       btn.addEventListener("click", function () { sendRequest(item, btn); });
       li.appendChild(btn);
       list.appendChild(li);
     });
     if (!shown) {
-      reqStatus(tr("req.none"));
+      reqStatus(castTr("req.none"));
     } else if (!q && reqArtist === "*") {
-      reqStatus(tr("req.countAll", { n: reqSongs.length }));
+      reqStatus(castTr("req.countAll", { n: reqSongs.length }));
     } else {
-      reqStatus(tr("req.countShown", { n: shown }));
+      reqStatus(castTr("req.countShown", { n: shown }));
     }
     setupReqSlides(list);
   }
@@ -718,11 +718,11 @@
       });
       box.appendChild(b);
     }
-    addChip("*", tr("req.all"), reqSongs.length);
-    names.forEach(function (a) { addChip(a, a || tr("req.noArtist"), counts[a]); });
+    addChip("*", castTr("req.all"), reqSongs.length);
+    names.forEach(function (a) { addChip(a, a || castTr("req.noArtist"), counts[a]); });
   }
   function sendRequest(item, btn) {
-    btn.disabled = true; btn.textContent = tr("req.sending");
+    btn.disabled = true; btn.textContent = castTr("req.sending");
     fetch(BASE + item.request_url, { method: "POST" })
       .then(function (r) {
         return r.json().catch(function () { return {}; })
@@ -732,16 +732,16 @@
         var j = res.j || {};
         if (res.ok && j.success !== false) {
           reqDone[item.request_id] = true;
-          btn.textContent = tr("req.done"); btn.classList.add("done");
-          reqStatus(tr("req.accepted", { title: (item.song || {}).title || "" }), "ok");
+          btn.textContent = castTr("req.done"); btn.classList.add("done");
+          reqStatus(castTr("req.accepted", { title: (item.song || {}).title || "" }), "ok");
         } else {
-          btn.disabled = false; btn.textContent = tr("req.request");
-          reqStatus(j.message || j.error || tr("req.rejected"), "err");
+          btn.disabled = false; btn.textContent = castTr("req.request");
+          reqStatus(j.message || j.error || castTr("req.rejected"), "err");
         }
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = tr("req.request");
-        reqStatus(tr("req.sendError"), "err");
+        btn.disabled = false; btn.textContent = castTr("req.request");
+        reqStatus(castTr("req.sendError"), "err");
       });
   }
   function loadRequests() {
@@ -754,7 +754,7 @@
       buildReqChips();
       renderRequests(document.getElementById("req-search").value);
     }).catch(function () {
-      reqStatus(tr("req.loadError"), "err");
+      reqStatus(castTr("req.loadError"), "err");
     });
   }
   document.getElementById("req-search").addEventListener("input", function (e) {
@@ -796,7 +796,7 @@
   function runCommand() {
     var c = cmdInput.value.trim().toLowerCase();
     if (c === "all-day" || c === "allday") {
-      if (mode === "allday") { cmdMsg.textContent = tr("cmd.alreadyAllday"); return; }
+      if (mode === "allday") { cmdMsg.textContent = castTr("cmd.alreadyAllday"); return; }
       closeCmd();
       warnOverlay.hidden = false;
       // ボタンにはフォーカスを当てない。Enter の押しっぱなし (リピート) が
@@ -807,13 +807,13 @@
       setTimeout(function () { okBtn.disabled = false; }, 600);
       document.getElementById("warn-box").focus();
     } else if (c === "normal" || c === "reset") {
-      if (mode === "normal") { cmdMsg.textContent = tr("cmd.alreadyNormal"); return; }
+      if (mode === "normal") { cmdMsg.textContent = castTr("cmd.alreadyNormal"); return; }
       closeCmd();
       applyMode("normal");
     } else if (c === "") {
-      cmdMsg.textContent = tr("cmd.empty");
+      cmdMsg.textContent = castTr("cmd.empty");
     } else {
-      cmdMsg.textContent = tr("cmd.unknown");
+      cmdMsg.textContent = castTr("cmd.unknown");
     }
   }
   document.getElementById("cmd-open").addEventListener("click", openCmd);

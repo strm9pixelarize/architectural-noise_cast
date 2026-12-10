@@ -45,7 +45,7 @@
 ## 多言語対応 (2026-12-10 追加)
 
 - 辞書式 i18n。文言は `html/script/i18n.js` の辞書に集約し、静的HTMLは
-  `data-i18n` 属性、JS生成文は `tr("key", {var: 値})` で引く
+  `data-i18n` 属性、JS生成文は `castTr("key", {var: 値})` で引く
 - 初期言語は localStorage `cast-lang` > ブラウザ言語 (ja 以外は en)。
   ヘッダーの EN / 日本語 ボタンで切替
 - 訳が無いキーは日本語にフォールバックする。文言を変えたら辞書の

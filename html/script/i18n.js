@@ -1,6 +1,6 @@
 /* cast.architectural-n.net 多言語対応 (辞書式 i18n)
    - 文言はこのファイルの辞書に集約。静的HTMLは data-i18n 属性、
-     JS生成文は tr("key", {var: 値}) で引く。
+     JS生成文は castTr("key", {var: 値}) で引く。
    - 訳が無いキーは日本語にフォールバックするので、段階的に増やせる。
    - 言語の初期値: localStorage "cast-lang" > ブラウザ言語
      (ja 以外は en)。切替ボタンは #lang-toggle。
@@ -278,7 +278,7 @@
     document.dispatchEvent(new CustomEvent("cast-langchange", { detail: { lang: lang } }));
   }
 
-  window.tr = tr;
+  window.castTr = tr;
   window.locField = locField;
   window.setCastLang = setCastLang;
   window.castLang = lang;
