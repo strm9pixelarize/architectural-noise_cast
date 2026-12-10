@@ -34,16 +34,16 @@
      グリッドと一致させること)。PLANNED は将来その枠に入る予定の
      テーマ番組で、その間は SCHEDULE 側が放送中。 */
   var SCHEDULE = {
-    monThu: { 12: "ブログトーク", 15: "ガジェットマニア", 18: "自鯖のある生活", 21: "ガジェットマニア" },
-    fri:    { 12: "ブログトーク", 15: "ガジェットマニア", 18: "ガジェットマニア", 21: "ガジェットマニア" },
-    sat:    { 12: "ガジェットマニア", 15: "ガジェットマニア（週末版）", 18: "自鯖のある生活（休日メンテ編）", 21: "ガジェットマニア" },
-    sun:    { 12: "ガジェットマニア", 15: "ガジェットマニア", 18: "ガジェットマニア", 21: "ガジェットマニア" }
+    monThu: { 12: "prog.blog", 15: "prog.gadget", 18: "prog.homeserver", 21: "prog.gadget" },
+    fri:    { 12: "prog.blog", 15: "prog.gadget", 18: "prog.gadget", 21: "prog.gadget" },
+    sat:    { 12: "prog.gadget", 15: "prog.gadgetWeekend", 18: "prog.homeserverHoliday", 21: "prog.gadget" },
+    sun:    { 12: "prog.gadget", 15: "prog.gadget", 18: "prog.gadget", 21: "prog.gadget" }
   };
   var PLANNED = {
-    monThu: { 21: "ねるるの日常" },
-    fri:    { 18: "土曜日、日曜日に行きたい！関東の魅力再発見！", 21: "朗読" },
-    sat:    { 12: "関東お出かけガイド", 21: "ねるるの日常（週末版）" },
-    sun:    { 12: "お昼、何食べる？", 18: "いま、このインディーズバンドが熱い！！！", 21: "ねるるの眠れない話" }
+    monThu: { 21: "prog.neruru" },
+    fri:    { 18: "prog.kantoWeekend", 21: "prog.reading" },
+    sat:    { 12: "prog.kantoGuide", 21: "prog.neruru" },
+    sun:    { 12: "prog.lunch", 18: "prog.indie", 21: "prog.sleepless" }
   };
   var SLOT_HOURS = [12, 15, 18, 21];
   function patternOf(date) {
@@ -73,7 +73,7 @@
     [0, 1].forEach(function (addH) {
       [15, 45].forEach(function (min) {
         var t = new Date(now); t.setHours(now.getHours() + addH, min, 0, 0);
-        if (t > now) candidates.push({ at: t, label: min === 15 ? "交通情報" : "天気情報" });
+        if (t > now) candidates.push({ at: t, label: min === 15 ? "spot.traffic" : "spot.weather" });
       });
     });
     candidates.sort(function (a, b) { return a.at - b.at; });
@@ -93,15 +93,15 @@
       var tr = document.createElement("tr");
       var onair = isToday && state.current && state.current.hour === h;
       if (onair) tr.className = "onair";
-      var th = document.createElement("th"); th.className = "mono"; th.textContent = h + "時";
-      var td = document.createElement("td"); td.textContent = SCHEDULE[selectedPattern][h];
+      var th = document.createElement("th"); th.className = "mono"; th.textContent = tr("sched.hour", { h: h });
+      var td = document.createElement("td"); td.textContent = tr(SCHEDULE[selectedPattern][h]);
       if (onair) {
         var tag = document.createElement("span"); tag.className = "onair-tag"; tag.textContent = "ON AIR";
         td.appendChild(tag);
       }
       var planned = PLANNED[selectedPattern][h];
       var note = document.createElement("span"); note.className = "planned";
-      note.textContent = planned ? "将来: " + planned + "（制作中）" : "";
+      note.textContent = planned ? tr("sched.planned", { name: tr(planned) }) : "";
       td.appendChild(note);
       tr.appendChild(th); tr.appendChild(td); tbody.appendChild(tr);
     });
@@ -121,14 +121,17 @@
     var state = programState(now);
     document.getElementById("countdown").textContent = fmtHMS((state.next.at - now) / 1000);
     document.getElementById("next-program").textContent =
-      "次は " + state.next.at.getHours() + "時〜「" + state.next.title + "」";
+      tr("cd.next", { h: state.next.at.getHours(), title: tr(state.next.title) });
     var spot = nextSpot(now);
     document.getElementById("next-spot").textContent =
-      "次のスポットは " + spot.at.getHours() + ":" + String(spot.at.getMinutes()).padStart(2, "0") +
-      " の" + spot.label + "（あと約" + Math.max(1, Math.round((spot.at - now) / 60000)) + "分）";
+      tr("cd.nextSpot", {
+        time: spot.at.getHours() + ":" + String(spot.at.getMinutes()).padStart(2, "0"),
+        label: tr(spot.label),
+        min: Math.max(1, Math.round((spot.at - now) / 60000))
+      });
     document.getElementById("hero-program").innerHTML = state.current
-      ? "この時間は <b>" + state.current.hour + "時〜「" + state.current.title + "」</b> の枠です"
-      : "次の長編は <b>" + state.next.at.getHours() + "時〜「" + state.next.title + "」</b> です";
+      ? tr("hero.now", { h: state.current.hour, title: tr(state.current.title) })
+      : tr("hero.next", { h: state.next.at.getHours(), title: tr(state.next.title) });
     // 曲の進行を1秒ずつ進める (API取得の合間の補間)
     if (song.duration > 0 && song.elapsed < song.duration) {
       song.elapsed += 1; renderProgress();
@@ -225,7 +228,7 @@
       document.getElementById("now-playing").textContent = title;
       document.getElementById("now-artist").textContent = artist;
       document.getElementById("pb-title").textContent = "ON AIR // " + title;
-      document.getElementById("pb-artist").textContent = artist || "ねるるラジオ";
+      document.getElementById("pb-artist").textContent = artist || tr("pb.brand");
       document.getElementById("fs-title").textContent = title;
       document.getElementById("fs-artist").textContent = artist;
       renderArtistInfo(artist);
@@ -238,13 +241,13 @@
       song.elapsed = np.elapsed || 0; song.duration = np.duration || 0;
       renderProgress();
       var next = d.playing_next && d.playing_next.song
-        ? "次: " + (d.playing_next.song.artist ? d.playing_next.song.artist + " — " : "") + d.playing_next.song.title
+        ? tr("np.next", { song: (d.playing_next.song.artist ? d.playing_next.song.artist + " — " : "") + d.playing_next.song.title })
         : "";
       document.getElementById("now-next").textContent = next;
       document.getElementById("fs-next").textContent = next;
       var n = d.listeners ? d.listeners.current : 0;
-      document.getElementById("now-listeners").textContent = "リスナー: " + n + "人";
-      document.getElementById("fs-listeners").textContent = "リスナー: " + n + "人";
+      document.getElementById("now-listeners").textContent = tr("np.listeners", { n: n });
+      document.getElementById("fs-listeners").textContent = tr("np.listeners", { n: n });
       // 歌詞 (API の song.lyrics。無い曲ではブロックごと隠す)
       var lyrics = (s.lyrics || "").trim();
       var npBox = document.getElementById("np-lyrics");
@@ -273,7 +276,7 @@
         li.appendChild(name); li.appendChild(t); hist.appendChild(li);
       });
     }).catch(function () {
-      document.getElementById("now-playing").textContent = "Now Playing を取得できませんでした";
+      document.getElementById("now-playing").textContent = tr("np.error");
     });
   }
 
@@ -307,10 +310,10 @@
         var pickup = d.blog_pickup || {};
         if (!topics.length && !pickup.title) throw new Error("empty");
         document.getElementById("content-heading").textContent =
-          upcoming ? "次の番組の内容" : "いまの番組の内容";
-        var prog = (d.program || "") + "（" + hour + "時枠";
+          upcoming ? tr("content.headingNext") : tr("content.headingNow");
+        var prog = (d.program || "") + tr("content.slotOpen", { h: hour });
         if (d.duration_sec) prog += " / " + fmt(d.duration_sec);
-        document.getElementById("content-program").textContent = prog + "）";
+        document.getElementById("content-program").textContent = prog + tr("content.slotClose");
         var ul = document.getElementById("content-topics");
         ul.innerHTML = "";
         topics.forEach(function (t) {
@@ -325,7 +328,7 @@
         var akiba = Array.isArray(d.akiba_pickup) ? d.akiba_pickup : [];
         akiba.forEach(function (a2) {
           var p = document.createElement("p"); p.className = "pickup";
-          p.appendChild(document.createTextNode("AKIBAピックアップ: "));
+          p.appendChild(document.createTextNode(tr("content.akiba")));
           if (a2.url) {
             var link = document.createElement("a");
             link.href = a2.url; link.textContent = a2.title || a2.url;
@@ -344,7 +347,7 @@
         var pk = document.getElementById("content-pickup");
         pk.innerHTML = "";
         if (pickup.title) {
-          pk.appendChild(document.createTextNode("ブログピックアップ: "));
+          pk.appendChild(document.createTextNode(tr("content.blogPickup")));
           if (pickup.url) {
             var a = document.createElement("a");
             a.href = pickup.url;
@@ -354,7 +357,7 @@
             pk.appendChild(document.createTextNode(pickup.title));
           }
           if (pickup.date) {
-            pk.appendChild(document.createTextNode("（" + pickup.date + "）"));
+            pk.appendChild(document.createTextNode(tr("content.dateParen", { date: pickup.date })));
           }
         }
         pk.style.display = pickup.title ? "" : "none";
@@ -366,7 +369,7 @@
         fk.innerHTML = "";
         if (fp.title) {
           fk.appendChild(document.createTextNode(
-            "友人のブログ「" + (fp.blog_name || "エレクトロライフ") + "」: "));
+            tr("content.friendPickup", { name: fp.blog_name || "エレクトロライフ" })));
           if (fp.url) {
             var fa = document.createElement("a");
             fa.href = fp.url; fa.textContent = fp.title;
@@ -375,7 +378,7 @@
             fk.appendChild(document.createTextNode(fp.title));
           }
           if (fp.date) {
-            fk.appendChild(document.createTextNode("（" + fp.date + "）"));
+            fk.appendChild(document.createTextNode(tr("content.dateParen", { date: fp.date })));
           }
         }
         fk.style.display = fp.title ? "" : "none";
@@ -383,8 +386,7 @@
         fx.textContent = fp.excerpt || "";
         fx.style.display = fp.excerpt ? "" : "none";
         document.getElementById("content-meta").textContent =
-          "この内容は " + gen.getHours() + ":" +
-          String(gen.getMinutes()).padStart(2, "0") + " に生成されました";
+          tr("content.generated", { time: gen.getHours() + ":" + String(gen.getMinutes()).padStart(2, "0") });
         section.hidden = false;
       })
       .catch(function () { section.hidden = true; });
@@ -475,11 +477,11 @@
           }
           var body = document.createElement("span"); body.className = "link-body";
           var t = document.createElement("span"); t.className = "link-title";
-          t.textContent = item.title;
+          t.textContent = locField(item, "title");
           body.appendChild(t);
-          if (item.description) {
+          if (locField(item, "description")) {
             var ds = document.createElement("span"); ds.className = "link-desc";
-            ds.textContent = item.description;
+            ds.textContent = locField(item, "description");
             body.appendChild(ds);
           }
           a.appendChild(body);
@@ -526,11 +528,11 @@
     }
     var body = document.createElement("div"); body.className = "link-body";
     var t = document.createElement("span"); t.className = "link-title";
-    t.textContent = e.name;
+    t.textContent = locField(e, "name");
     body.appendChild(t);
-    if (e.description) {
+    if (locField(e, "description")) {
       var ds = document.createElement("span"); ds.className = "link-desc";
-      ds.textContent = e.description;
+      ds.textContent = locField(e, "description");
       body.appendChild(ds);
     }
     var links = document.createElement("div"); links.className = "artist-links";
@@ -538,7 +540,7 @@
       var a1 = document.createElement("a");
       a1.className = "artist-link"; a1.href = e.url;
       a1.target = "_blank"; a1.rel = "noopener";
-      a1.textContent = "公式サイト";
+      a1.textContent = tr("artist.official");
       links.appendChild(a1);
     }
     var socials = Array.isArray(e.social) ? e.social.slice() : [];
@@ -548,7 +550,7 @@
       var a2 = document.createElement("a");
       a2.className = "artist-link"; a2.href = s.url;
       a2.target = "_blank"; a2.rel = "noopener";
-      a2.textContent = s.label || "リンク";
+      a2.textContent = s.label || tr("artist.link");
       links.appendChild(a2);
     });
     if (links.children.length) body.appendChild(links);
@@ -588,7 +590,7 @@
   function stopPreview() {
     preview.pause();
     if (previewBtn) {
-      previewBtn.textContent = "試聴";
+      previewBtn.textContent = tr("req.preview");
       previewBtn.classList.remove("on");
     }
     previewId = null;
@@ -596,7 +598,7 @@
   }
   preview.addEventListener("ended", stopPreview);
   preview.addEventListener("error", function () {
-    if (previewId) reqStatus("この曲は試聴できませんでした", "err");
+    if (previewId) reqStatus(tr("req.previewError"), "err");
     stopPreview();
   });
   function togglePreview(item, btn) {
@@ -607,7 +609,7 @@
       + item.request_id;
     previewId = item.request_id;
     previewBtn = btn;
-    btn.textContent = "停止";
+    btn.textContent = tr("req.stop");
     btn.classList.add("on");
     var p = preview.play();
     if (p && p.catch) p.catch(function () { /* 失敗表示は error 側で処理 */ });
@@ -645,29 +647,29 @@
       var pv = document.createElement("button");
       pv.className = "req-pv-btn"; pv.type = "button";
       if (previewId === item.request_id) {
-        pv.textContent = "停止"; pv.classList.add("on"); previewBtn = pv;
+        pv.textContent = tr("req.stop"); pv.classList.add("on"); previewBtn = pv;
       } else {
-        pv.textContent = "試聴";
+        pv.textContent = tr("req.preview");
       }
       pv.addEventListener("click", function () { togglePreview(item, pv); });
       li.appendChild(pv);
       var btn = document.createElement("button");
       btn.className = "req-btn"; btn.type = "button";
       if (reqDone[item.request_id]) {
-        btn.textContent = "受付済み"; btn.disabled = true; btn.classList.add("done");
+        btn.textContent = tr("req.done"); btn.disabled = true; btn.classList.add("done");
       } else {
-        btn.textContent = "リクエスト";
+        btn.textContent = tr("req.request");
       }
       btn.addEventListener("click", function () { sendRequest(item, btn); });
       li.appendChild(btn);
       list.appendChild(li);
     });
     if (!shown) {
-      reqStatus("条件に一致する曲がありません");
+      reqStatus(tr("req.none"));
     } else if (!q && reqArtist === "*") {
-      reqStatus("リクエストできる曲は " + reqSongs.length + " 曲です");
+      reqStatus(tr("req.countAll", { n: reqSongs.length }));
     } else {
-      reqStatus(shown + " 曲を表示しています");
+      reqStatus(tr("req.countShown", { n: shown }));
     }
     setupReqSlides(list);
   }
@@ -716,11 +718,11 @@
       });
       box.appendChild(b);
     }
-    addChip("*", "すべて", reqSongs.length);
-    names.forEach(function (a) { addChip(a, a || REQ_NO_ARTIST, counts[a]); });
+    addChip("*", tr("req.all"), reqSongs.length);
+    names.forEach(function (a) { addChip(a, a || tr("req.noArtist"), counts[a]); });
   }
   function sendRequest(item, btn) {
-    btn.disabled = true; btn.textContent = "送信中…";
+    btn.disabled = true; btn.textContent = tr("req.sending");
     fetch(BASE + item.request_url, { method: "POST" })
       .then(function (r) {
         return r.json().catch(function () { return {}; })
@@ -730,18 +732,16 @@
         var j = res.j || {};
         if (res.ok && j.success !== false) {
           reqDone[item.request_id] = true;
-          btn.textContent = "受付済み"; btn.classList.add("done");
-          reqStatus("「" + ((item.song || {}).title || "") +
-            "」のリクエストを受け付けました。順番が来たら流れます。", "ok");
+          btn.textContent = tr("req.done"); btn.classList.add("done");
+          reqStatus(tr("req.accepted", { title: (item.song || {}).title || "" }), "ok");
         } else {
-          btn.disabled = false; btn.textContent = "リクエスト";
-          reqStatus(j.message || j.error ||
-            "リクエストできませんでした (制限中の可能性があります)", "err");
+          btn.disabled = false; btn.textContent = tr("req.request");
+          reqStatus(j.message || j.error || tr("req.rejected"), "err");
         }
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = "リクエスト";
-        reqStatus("送信に失敗しました。通信環境を確認してもう一度お試しください", "err");
+        btn.disabled = false; btn.textContent = tr("req.request");
+        reqStatus(tr("req.sendError"), "err");
       });
   }
   function loadRequests() {
@@ -754,7 +754,7 @@
       buildReqChips();
       renderRequests(document.getElementById("req-search").value);
     }).catch(function () {
-      reqStatus("曲リストを取得できませんでした", "err");
+      reqStatus(tr("req.loadError"), "err");
     });
   }
   document.getElementById("req-search").addEventListener("input", function (e) {
@@ -796,7 +796,7 @@
   function runCommand() {
     var c = cmdInput.value.trim().toLowerCase();
     if (c === "all-day" || c === "allday") {
-      if (mode === "allday") { cmdMsg.textContent = "すでに ALL DAY モードです"; return; }
+      if (mode === "allday") { cmdMsg.textContent = tr("cmd.alreadyAllday"); return; }
       closeCmd();
       warnOverlay.hidden = false;
       // ボタンにはフォーカスを当てない。Enter の押しっぱなし (リピート) が
@@ -807,13 +807,13 @@
       setTimeout(function () { okBtn.disabled = false; }, 600);
       document.getElementById("warn-box").focus();
     } else if (c === "normal" || c === "reset") {
-      if (mode === "normal") { cmdMsg.textContent = "すでに通常モードです"; return; }
+      if (mode === "normal") { cmdMsg.textContent = tr("cmd.alreadyNormal"); return; }
       closeCmd();
       applyMode("normal");
     } else if (c === "") {
-      cmdMsg.textContent = "コマンドを入力してください (all-day / normal)";
+      cmdMsg.textContent = tr("cmd.empty");
     } else {
-      cmdMsg.textContent = "そのコマンドはありません。対応コマンド: all-day / normal";
+      cmdMsg.textContent = tr("cmd.unknown");
     }
   }
   document.getElementById("cmd-open").addEventListener("click", openCmd);
@@ -842,6 +842,17 @@
     audio.src = BASE + "/listen/" + st().code + "/radio.mp3";
     document.getElementById("mode-badge").hidden = false;
   }
+  document.addEventListener("cast-langchange", function () {
+    renderSchedule();
+    renderContent();
+    renderLinks();
+    artistInfoKey = null;
+    renderArtistInfo(document.getElementById("now-artist").textContent);
+    buildReqChips();
+    renderRequests(document.getElementById("req-search").value);
+    update();
+    tickClock();
+  });
   renderSchedule();
   update();
   loadRequests();

@@ -12,6 +12,7 @@
 | `html/index.html` | トップページ |
 | `html/style/style.css` | スタイル |
 | `html/script/script.js` | プレイヤー・番組表・放送内容の表示 |
+| `html/script/i18n.js` | 多言語対応の辞書と切替 (日英。文言はここに集約) |
 | `html/links.json` | 一番下のリンク欄の設定 (title / url / description / image) |
 | `html/artists.json` | アーティスト情報カードの設定 (再生中の曲のアーティストと一致したら表示) |
 | `html/switch.json` | #Castation* アプリの通常 / ALL DAY 切替が読む定義 |
@@ -40,3 +41,16 @@
   (本家サイトと同じ方式。例: 20261127-3)
 - 放送内容セクションは `/data/program_<枠>_latest.json` (生成側のサイドカー) を
   読む。JSON が無い枠ではセクションごと隠れる
+
+## 多言語対応 (2026-12-10 追加)
+
+- 辞書式 i18n。文言は `html/script/i18n.js` の辞書に集約し、静的HTMLは
+  `data-i18n` 属性、JS生成文は `tr("key", {var: 値})` で引く
+- 初期言語は localStorage `cast-lang` > ブラウザ言語 (ja 以外は en)。
+  ヘッダーの EN / 日本語 ボタンで切替
+- 訳が無いキーは日本語にフォールバックする。文言を変えたら辞書の
+  ja / en 両方を直すこと (片方だけでも壊れない)
+- `links.json` / `artists.json` は `title_en` / `description_en` /
+  `name_en` を足すと英語表示でそちらが使われる (無ければ日本語)
+- 曲名・アーティスト名・歌詞・放送内容のお題など、生成データ由来の
+  文言は翻訳対象外 (そのまま表示)

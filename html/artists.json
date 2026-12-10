@@ -9,7 +9,9 @@
             "description": "この放送システムの大元を書いた人。エノキ電気 / ENOKI ELECTRONICS",
             "image": "https://www.enoki.xyz/icons/icon-192.webp",
             "url": "https://enoki.xyz/",
-            "social": []
+            "social": [],
+            "name_en": "Tokienoki",
+            "description_en": "The person who wrote the original code behind this broadcast system. ENOKI ELECTRONICS"
         },
         {
             "name": "After#Light",
@@ -17,7 +19,8 @@
             "description": "ねるるの日常の専属歌手 Asahi とゲストの Akari によるユニット。アルバム『スタートボタン』を公式サイトで無料公開中",
             "image": "",
             "url": "https://after-light.architectural-n.net/",
-            "social": []
+            "social": [],
+            "description_en": "A unit of Asahi, resident singer of Neruru's Daily Life, and guest vocalist Akari. Their album \"Start Button\" is free on the official site."
         },
         {
             "name": "Sugarbit",
@@ -25,7 +28,8 @@
             "description": "未来を描く、宇宙を浮かぶAIデジタルアーティスト",
             "image": "https://sugarbit.enoki.xyz/img/jacket-1000.jpg",
             "url": "https://sugarbit.enoki.xyz/",
-            "social": []
+            "social": [],
+            "description_en": "An AI digital artist floating through space, painting the future."
         },
         {
             "name": "NAVY ORION",
@@ -34,11 +38,24 @@
             "image": "https://navyorion.com/images/navyorion-logo.png",
             "url": "https://navyorion.com/",
             "social": [
-                { "label": "X", "url": "https://x.com/navy_orion_" },
-                { "label": "Instagram", "url": "https://www.instagram.com/navy_orion_" },
-                { "label": "YouTube", "url": "https://www.youtube.com/@navy_orion_" },
-                { "label": "TikTok", "url": "https://www.tiktok.com/@navy_orion_" }
-            ]
+                {
+                    "label": "X",
+                    "url": "https://x.com/navy_orion_"
+                },
+                {
+                    "label": "Instagram",
+                    "url": "https://www.instagram.com/navy_orion_"
+                },
+                {
+                    "label": "YouTube",
+                    "url": "https://www.youtube.com/@navy_orion_"
+                },
+                {
+                    "label": "TikTok",
+                    "url": "https://www.tiktok.com/@navy_orion_"
+                }
+            ],
+            "description_en": "A four-piece rock band based in Tokyo, blending classical music with the one-of-a-kind voice of Vo./Gt./Key. Miki. On this radio: \"Hanabi\" and \"Girl\" from their 1st album \"Prelude\"."
         }
     ]
 }
