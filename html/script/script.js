@@ -582,13 +582,15 @@
   var reqSongs = [];
   var reqDone = {}; // request_id -> true (このページで送信済みの曲)
 
-  /* ===== 試聴 (AzuraCast のオンデマンド再生) ===== */
+  /* ===== 試聴 (AzuraCast のオンデマンド再生、頭30秒まで) ===== */
+  var PREVIEW_LIMIT = 30; // 秒。フル再生できるとリクエストの意味がなくなるため
   var preview = new Audio();
   preview.preload = "none";
   var previewId = null; // 試聴中の request_id
   var previewBtn = null; // 試聴中ボタンの表示を戻すため
   function stopPreview() {
     preview.pause();
+    preview.volume = 1;
     if (previewBtn) {
       previewBtn.textContent = castTr("req.preview");
       previewBtn.classList.remove("on");
@@ -596,6 +598,16 @@
     previewId = null;
     previewBtn = null;
   }
+  preview.addEventListener("timeupdate", function () {
+    if (!previewId) return;
+    var t = preview.currentTime;
+    if (t >= PREVIEW_LIMIT) {
+      reqStatus(castTr("req.previewLimit"));
+      stopPreview();
+    } else if (t > PREVIEW_LIMIT - 2) {
+      preview.volume = Math.max(0, (PREVIEW_LIMIT - t) / 2); // 最後の2秒でフェードアウト
+    }
+  });
   preview.addEventListener("ended", stopPreview);
   preview.addEventListener("error", function () {
     if (previewId) reqStatus(castTr("req.previewError"), "err");
@@ -605,6 +617,7 @@
     if (previewId === item.request_id) { stopPreview(); return; }
     stopPreview();
     if (!audio.paused) audio.pause(); // 本編と同時に鳴らさない
+    preview.volume = 1;
     preview.src = BASE + "/api/station/" + st().id + "/ondemand/download/"
       + item.request_id;
     previewId = item.request_id;
