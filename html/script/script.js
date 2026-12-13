@@ -855,7 +855,32 @@
     audio.src = BASE + "/listen/" + st().code + "/radio.mp3";
     document.getElementById("mode-badge").hidden = false;
   }
+  /* VOICEVOX クレジット: ラジオ側が配役辞書から生成する
+     data/credits.json を読んでフッターへ描画する。取得できない
+     間は i18n 辞書の固定文 (フォールバック) が出る。 */
+  var creditsList = null;
+  function renderCredits() {
+    if (!creditsList || !creditsList.length) return;
+    var el = document.querySelector(".credits");
+    if (!el) return;
+    var en = window.castLang === "en";
+    el.textContent = castTr("footer.creditsPrefix") + creditsList.map(function (c) {
+      return "VOICEVOX:" + ((en && c.name_en) ? c.name_en : c.name);
+    }).join(" / ");
+  }
+  function loadCredits() {
+    fetch("data/credits.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.credits) && d.credits.length) {
+          creditsList = d.credits;
+          renderCredits();
+        }
+      })
+      .catch(function () { /* フォールバック表示のまま */ });
+  }
   document.addEventListener("cast-langchange", function () {
+    renderCredits();
     renderSchedule();
     renderContent();
     renderLinks();
@@ -872,6 +897,7 @@
   renderContent();
   renderLinks();
   loadArtists();
+  loadCredits();
   setInterval(update, 10000);
   setInterval(renderContent, 30000);
   tickClock();
