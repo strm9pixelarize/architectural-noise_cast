@@ -34,15 +34,15 @@
      グリッドと一致させること)。PLANNED は将来その枠に入る予定の
      テーマ番組で、その間は SCHEDULE 側が放送中。 */
   var SCHEDULE = {
-    monThu: { 12: "prog.blog", 15: "prog.gadget", 18: "prog.homeserver", 21: "prog.gadget" },
+    monThu: { 12: "prog.blog", 15: "prog.gadget", 18: "prog.homeserver", 21: "prog.neruru" },
     fri:    { 12: "prog.blog", 15: "prog.gadget", 18: "prog.gadget", 21: "prog.gadget" },
-    sat:    { 12: "prog.gadget", 15: "prog.gadgetWeekend", 18: "prog.homeserverHoliday", 21: "prog.gadget" },
+    sat:    { 12: "prog.gadget", 15: "prog.gadgetWeekend", 18: "prog.homeserverHoliday", 21: "prog.neruru" },
     sun:    { 12: "prog.gadget", 15: "prog.gadget", 18: "prog.gadget", 21: "prog.sleepless" }
   };
   var PLANNED = {
-    monThu: { 21: "prog.neruru" },
+    monThu: {},
     fri:    { 18: "prog.kantoWeekend", 21: "prog.reading" },
-    sat:    { 12: "prog.kantoGuide", 21: "prog.neruru" },
+    sat:    { 12: "prog.kantoGuide" },
     sun:    { 12: "prog.lunch", 18: "prog.indie" }
   };
   var SLOT_HOURS = [12, 15, 18, 21];
