@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style/style.css?v=20261127-3">
+<link rel="stylesheet" href="style/style.css?v=20261216-1">
 </head>
 <body>
 <header>
@@ -52,6 +52,8 @@
       <button class="play-big" id="play-big" aria-label="再生 / 停止" data-i18n-aria="hero.playAria"><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <p class="hero-program" id="hero-program" data-i18n="hero.checking">現在の時間帯の番組を確認中…</p>
+      <button class="share-btn" id="cast-share-btn" type="button" aria-label="このページを共有する" title="このページを共有する" data-i18n-aria="share.aria" data-i18n-title="share.aria"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span data-i18n="share.label">共有</span></button>
+      <span class="share-status" id="cast-share-status" role="status" aria-live="polite"></span>
     </div>
   </div>
 </div>
@@ -212,7 +214,7 @@
 <audio id="radio-audio" preload="none"
   src="https://cast.architectural-n.net/listen/nerurus_room_rest/radio.mp3"></audio>
 
-<script src="script/i18n.js?v=20261214-1"></script>
-<script src="script/script.js?v=20261214-1"></script>
+<script src="script/i18n.js?v=20261216-1"></script>
+<script src="script/script.js?v=20261216-1"></script>
 </body>
 </html>

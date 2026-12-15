@@ -983,3 +983,59 @@
   });
   applyBtn();
 })();
+
+
+/* 共有ボタン: Web Share API で OS 共有シート、非対応/失敗時は URL コピー。
+   外部トラッキング・SNS ウィジェットは使わない。共有内容はページタイトル + URL
+   (ALL DAY モードは localStorage 管理で URL は通常の cast トップのまま)。 */
+(function () {
+  "use strict";
+  var castShareBtn = document.getElementById("cast-share-btn");
+  var castShareStatus = document.getElementById("cast-share-status");
+  if (!castShareBtn) return;
+  var castShareTimer = null;
+  function castShareText(castShareKey) {
+    return (typeof window.castTr === "function") ? window.castTr(castShareKey) : castShareKey;
+  }
+  function castShareShow(castShareKey) {
+    if (!castShareStatus) return;
+    castShareStatus.textContent = castShareText(castShareKey);
+    if (castShareTimer) clearTimeout(castShareTimer);
+    castShareTimer = setTimeout(function () { castShareStatus.textContent = ""; }, 2500);
+  }
+  function castShareCopy(castShareUrl) {
+    function castShareFallbackCopy() {
+      var castShareTa = document.createElement("textarea");
+      castShareTa.value = castShareUrl;
+      castShareTa.setAttribute("readonly", "");
+      castShareTa.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+      document.body.appendChild(castShareTa);
+      castShareTa.select();
+      var castShareOk = false;
+      try { castShareOk = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(castShareTa);
+      castShareShow(castShareOk ? "share.copied" : "share.failed");
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(castShareUrl).then(function () {
+        castShareShow("share.copied");
+      }).catch(castShareFallbackCopy);
+    } else {
+      castShareFallbackCopy();
+    }
+  }
+  castShareBtn.addEventListener("click", function () {
+    var castShareUrl = location.href.split("#")[0];
+    var castShareData = { title: document.title, text: document.title, url: castShareUrl };
+    if (typeof navigator.share === "function" &&
+        (typeof navigator.canShare !== "function" || navigator.canShare(castShareData))) {
+      navigator.share(castShareData).catch(function (castShareErr) {
+        // ユーザーが共有シートを閉じた場合はコピーに落とさない
+        if (castShareErr && castShareErr.name === "AbortError") return;
+        castShareCopy(castShareUrl);
+      });
+    } else {
+      castShareCopy(castShareUrl);
+    }
+  });
+})();

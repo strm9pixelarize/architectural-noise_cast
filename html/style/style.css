@@ -333,3 +333,18 @@ html::-webkit-scrollbar { display: none; }
   .fs-lyrics-body .lyr-line.on { color: #fbbf24; }
   .lyr-blank { height: .9em; }
   .lyr-sec { font-size: .76rem; letter-spacing: .1em; opacity: .48; margin-top: .5em; }
+
+  /* ===== 共有ボタン (Web Share API / URLコピー) ===== */
+  .share-btn { display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    color: #fff7e8; background: rgba(247,244,235,.12);
+    border: 1px solid rgba(252,167,63,.55); border-radius: 999px;
+    padding: 8px 14px; font: inherit; font-size: .85rem; font-weight: 700;
+    transition: background .15s ease, transform .15s ease; }
+  .share-btn:hover { background: rgba(252,167,63,.28); transform: translateY(-1px); }
+  .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .share-btn svg { display: block; flex-shrink: 0; }
+  .share-status { color: #fde68a; font-size: .85rem; font-weight: 700; min-height: 1.2em; }
+  @media (prefers-reduced-motion: reduce) {
+    .share-btn { transition: none; }
+    .share-btn:hover { transform: none; }
+  }
